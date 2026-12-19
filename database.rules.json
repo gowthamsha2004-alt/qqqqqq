@@ -1,0 +1,29 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "messages": {
+      ".read": true,
+      "$messageId": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['text', 'username', 'createdAt'])",
+        "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500" },
+        "username": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9_]{3,20}$/)" },
+        "createdAt": { ".validate": "newData.val() == now" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "users": {
+      "$username": {
+        ".read": true,
+        ".write": "!data.exists()",
+        ".validate": "$username.matches(/^[a-z0-9_]{3,20}$/) && newData.hasChildren(['passwordHash', 'createdAt'])",
+        "passwordHash": { ".validate": "newData.isString() && newData.val().length == 64" },
+        "createdAt": { ".validate": "newData.val() == now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
